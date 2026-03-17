@@ -1,121 +1,143 @@
-/* 清爽简洁风格 */
-
+/* 基础样式 */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 2rem;
 }
 
-.container {
-    width: 100%;
-    max-width: 480px;
+/* 头部 */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: white;
 }
 
-.card {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 50px 40px;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-    backdrop-filter: blur(10px);
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-.avatar {
-    width: 120px;
-    height: 120px;
-    margin: 0 auto 25px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
 }
 
-.avatar span {
-    color: white;
-    font-size: 36px;
-    font-weight: 500;
+/* 产品网格 */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
-h1 {
-    font-size: 32px;
-    font-weight: 500;
-    color: #2d3748;
-    margin-bottom: 15px;
+/* 产品卡片 */
+.product-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.intro {
-    font-size: 16px;
-    color: #718096;
-    font-weight: 300;
-    line-height: 1.6;
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
 }
 
-.divider {
-    width: 60px;
-    height: 3px;
-    background: linear-gradient(90deg, #667eea, #764ba2);
-    margin: 30px auto;
-    border-radius: 2px;
+/* 产品图片 */
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
-.contact {
-    text-align: left;
+.product-card:hover .product-image {
+  transform: scale(1.05);
 }
 
-.contact h2 {
-    font-size: 14px;
-    font-weight: 500;
-    color: #a0aec0;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
+/* 产品信息 */
+.product-info {
+  padding: 1.25rem;
 }
 
-.contact p {
-    font-size: 15px;
-    color: #4a5568;
-    line-height: 1.8;
+.product-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 0.25rem;
 }
 
+.product-desc {
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+/* 底部价格和按钮 */
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e63946;
+}
+
+.buy-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buy-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.buy-btn:active {
+  transform: scale(0.98);
+}
+
+/* 页脚 */
 footer {
-    text-align: center;
-    margin-top: 30px;
-}
-
-footer p {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 13px;
-    font-weight: 300;
+  text-align: center;
+  margin-top: 3rem;
+  padding: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
 }
 
 /* 响应式 */
-@media (max-width: 480px) {
-    .card {
-        padding: 40px 25px;
-    }
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
 
-    h1 {
-        font-size: 26px;
-    }
+  header h1 {
+    font-size: 1.8rem;
+  }
 
-    .avatar {
-        width: 100px;
-        height: 100px;
-    }
-
-    .avatar span {
-        font-size: 28px;
-    }
+  .product-grid {
+    gap: 1rem;
+  }
 }
